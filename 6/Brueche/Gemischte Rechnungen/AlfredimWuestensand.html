@@ -1,0 +1,149 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alfred im Wüstensand · Bruchatelier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5eb;color:#213e40;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:14px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}h1{font: bold clamp(22px,3vw,34px) Georgia;margin:3px 0}small{font-size:12px;letter-spacing:1.6px;font-weight:800;color:#966041}progress{accent-color:#147568;width:125px;display:block;margin-top:3px}section{display:grid;grid-template-columns:1fr 320px;gap:14px;margin-top:12px;align-items:start}article,aside{background:white;border:1px solid #dfdacd;border-radius:22px;padding:12px;box-shadow:0 6px 18px #57421f0b}canvas{width:100%;display:block;border-radius:14px;touch-action:none;cursor:crosshair}button,select{font:inherit;font-weight:650;color:inherit;background:#f4f3ec;border:1px solid transparent;border-radius:12px;min-height:42px;padding:6px 10px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42}button.on{border-color:#137868;background:#e2f5ee;box-shadow:inset 0 0 0 1px #137868}nav{margin-top:9px;flex-wrap:wrap}nav>*{flex:auto;font-size:14px}aside{padding:16px}#sum{font: bold 32px Georgia;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px;background:#fcf4df;border-radius:14px;margin:10px 0}.f{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.05;font-family:Georgia;min-width:1.2em}.f b{border-top:2px solid;padding:1px 3px}#colors{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}#colors button{display:flex;align-items:center;justify-content:center;gap:7px;background:white;border-color:#dfdfd8;font-size:20px}i{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -4px 0 #0001;border:1px solid #0002}#msg{padding:11px;background:#eef5f1;border-radius:12px;line-height:1.4;min-height:86px;font-size:15px}.primary{background:#146b60;color:white;flex:1}.row{margin-top:8px}footer{margin-top:10px;font-size:13px}#done{display:none}p{line-height:1.45}body.end #done{display:block}body.end #work,body.end nav{display:none}
+@media(max-width:800px){section{grid-template-columns:1fr 265px;gap:6px}main,aside,article{padding:7px}#colors button{padding:5px}nav{gap:3px}nav>*{padding:4px}}@media(max-width:660px){section{display:block}aside{margin-top:6px}#colors{grid-template-columns:repeat(6,1fr)}#colors button{flex-direction:column;font-size:17px}progress{width:78px}#sum{padding:5px;font-size:24px}small{font-size:10px}}
+
+.upload{background:#e5f6ef;border-left:5px solid #146b60;border-radius:12px;padding:13px;margin:12px 0 16px;line-height:1.45}
+.upload ol{padding-left:22px;margin:8px 0 0}.upload li+li{margin-top:7px}
+body.end canvas{margin:auto;max-width:calc((100vh - 135px) / .9);max-width:calc((100dvh - 135px) / .9)}
+@media(orientation:portrait),(max-width:660px){
+body.end section{display:block;margin-top:6px}body.end aside{margin-top:6px;padding:9px}
+body.end canvas{max-width:calc((100vh - 310px) / .9);max-width:max(200px,calc((100dvh - 310px) / .9))}
+#done>small,#done>p{display:none}#done h1{font-size:21px}.upload{margin:6px 0;padding:8px}.upload ol{margin-top:3px}.upload li+li{margin-top:2px}
+}
+</style>
+<main><header><div><small>BRUCHATELIER　/　KLASSE 6</small><h1>Alfred im Wüstensand</h1></div><div><strong id="score"></strong><progress max="30" id="bar"></progress></div></header>
+<section><article><canvas id="art" width="800" height="720" aria-label="Alfred mit 30 nummerierten Malflächen"></canvas>
+<nav><button id="bucket">Eimer</button><button id="pen">Stift</button><select id="size" aria-label="Stiftbreite"><option value="12">Fein</option><option value="28" selected>Mittel</option><option value="52">Breit</option></select><button id="erase">Radierer</button><button id="undo">↶ Zurück</button><button id="clear">Feld leeren</button></nav>
+</article><aside><div id="work"><div class="row"><button id="prev" aria-label="Vorige Aufgabe">‹</button><strong id="num"></strong><button id="next" aria-label="Nächste Aufgabe">›</button></div>
+<div id="sum"></div><strong>Welche Farbe passt?</strong><div id="colors"></div>
+<div id="msg" role="status"></div><div class="row"><button id="hint">Tipp</button><button id="check" class="primary">Prüfen</button></div>
+<details><summary style="margin-top:14px;cursor:pointer">So geht’s</summary><p>Tippe auf eine Nummer. Rechne im Heft und kürze das Ergebnis. Wähle die passende Farbe. Der Eimer füllt das gewählte Feld sofort. Mit dem Stift malst du selbst im markierten Feld. Wechsle das Feld über die Nummern oder die Pfeile.</p><p>100 % müssen richtig bemalt sein. Radiere falsche Farben aus. „Prüfen“ kontrolliert dein aktuelles Feld. Richtige Felder bleiben geschützt.</p></details></div>
+<div id="done"><small>30 VON 30</small><h1>Geschafft!</h1><p>Alfred ist fertig und alle 30 Rechnungen sind richtig zugeordnet.</p><div class="upload" role="status"><strong>Dein Lernergebnis für Scobees</strong><ol><li>Mach einen <b>Screenshot vom fertigen Bild</b> mit Alfred.</li><li>Lade den Screenshot als <b>Lernergebnis in Scobees</b> hoch.</li></ol></div><button class="primary" id="save">Bild als JPG speichern</button></div>
+<footer class="row"><span id="status"></span><button id="reset">Neustart</button></footer></aside></section></main>
+<script>
+const $=id=>document.getElementById(id),cv=$('art'),ctx=cv.getContext('2d'),W=800,H=720,N=W*H,ink='#372b31',fields=[],palette=['#e3a15a','#ffdf9e','#87503c','#83d5ef','#f67454','#47bb8c'],names=['Ocker','Sand','Braun','Himmelblau','Koralle','Grün'],values=[[1,2],[1,3],[3,4],[2,3],[1,4],[5,6]]
+function add(c,x,y,d){let p=new Path2D(typeof d==='string'?d:'');if(Array.isArray(d))p.ellipse(...d,0,0,2*Math.PI);fields.push({tone:c,x,y,p})}
+add(3,403,44,'M0 0H800V720H0Z')
+add(1,683,106,[683,106,65,65])
+add(1,125,94,'M55 124C8 123 26 66 66 77C76 19 152 19 166 75C221 58 236 126 186 124Z')
+add(1,580,207,'M551 226C518 222 522 183 551 185C548 144 607 146 613 186C656 176 674 226 631 226Z')
+add(0,670,329,'M0 450Q165 402 366 394C520 389 641 227 800 272V720H0Z')
+add(1,194,447,'M0 315C187 246 384 493 800 405V720H0Z')
+add(0,410,675,'M0 553Q215 501 386 538T800 519V720H0Z')
+add(5,94,384,'M68 507V418Q14 418 14 356V332C14 303 49 303 49 333V364Q49 379 68 379V267C68 231 120 231 120 267V335Q144 335 144 312V293C144 264 182 264 182 293V320Q182 374 120 376V507Q94 519 68 507Z')
+add(5,708,434,'M686 532V479Q637 478 637 434V412C637 388 669 388 669 412V432Q669 446 686 446V370C686 339 730 339 730 370V402Q748 402 748 384V364C748 339 781 339 781 364V396Q781 438 730 438V532Q708 540 686 532Z')
+add(2,89,602,'M16 630Q36 534 102 563Q136 564 169 630Q89 645 16 630Z')
+add(2,715,624,'M641 651Q651 581 707 581Q770 580 787 651Q724 666 641 651Z')
+add(0,603,553,'M475 558Q601 570 612 456L666 477Q650 642 462 609Z')
+add(2,642,442,'M612 456C619 370 678 353 666 477Q635 481 612 456Z')
+add(0,289,510,'M315 295Q307 365 270 445C180 680 618 680 530 445Q493 365 485 295Z')
+add(1,400,514,[400,480,93,125])
+add(2,294,601,'M353 592C316 547 228 557 234 608C240 646 379 643 353 592Z')
+add(2,506,601,'M447 592C484 547 572 557 566 608C560 646 421 643 447 592Z')
+add(0,308,421,'M308 360C248 368 249 459 343 470Q384 461 356 426Q325 409 308 360Z')
+add(0,492,421,'M492 360C552 368 551 459 457 470Q416 461 444 426Q475 409 492 360Z')
+add(4,231,369,'M310 335Q236 318 187 382L222 384L219 417Q265 411 314 354Z')
+add(4,400,361,'M298 304Q400 329 502 304Q533 340 493 368Q400 405 307 368Q267 340 298 304Z')
+add(2,252,159,[268,162,43,47])
+add(2,548,159,[532,162,43,47])
+add(0,400,136,'M248 226C248 141 306 88 371 89L356 71Q389 69 406 87L420 67L430 91C503 100 552 151 552 226Q560 329 400 339Q240 329 248 226Z')
+add(2,297,222,'M272 222C260 167 341 146 369 196C404 261 287 282 272 222Z')
+add(2,503,222,'M528 222C540 167 459 146 431 196C396 261 513 282 528 222Z')
+add(1,400,303,'M319 276C317 243 372 248 400 221C428 248 483 243 481 276C475 338 325 338 319 276Z')
+function flower(x,y){let p=new Path2D();for(let j=0;j<6;j++){let a=j*Math.PI/3;p.moveTo(x+23*Math.cos(a)+19,y+23*Math.sin(a));p.arc(x+23*Math.cos(a),y+23*Math.sin(a),19,0,7);p.closePath()}p.moveTo(x+25,y);p.arc(x,y,25,0,7);fields.push({x,y,tone:4,p})}
+flower(94,224);flower(710,320)
+add(4,183,665,'M131 681Q142 628 183 635Q219 632 236 681Q181 697 131 681Z')
+const map=new Uint8Array(N),paint=new Uint8Array(N),pic=ctx.createImageData(W,H),pix=pic.data,colors=['#fffefa',...palette,ink].map(s=>s.slice(1).match(/../g).map(v=>parseInt(v,16)))
+fields.forEach(({p},i)=>{ctx.clearRect(0,0,W,H);ctx.fill(p);let a=ctx.getImageData(0,0,W,H).data;for(let j=0;j<N;j++)if(a[4*j+3]>127)map[j]=i})
+let border=new Uint8Array(N)
+for(let j=0;j<N;j++)if(j%W>1&&j%W<W-2&&j<N-W&&(map[j]!=map[j+1]||map[j]!=map[j+W]))for(let dy=-1;dy<=2;dy++)for(let dx=-1;dx<=2;dx++)border[j+dy*W+dx]=1
+const order=[1,7,24,2,25,26,8,27,21,23,14,15,16,17,18,19,20,22,12,13,3,4,5,6,9,10,11,28,29,30].map(n=>n-1)
+const gcd=(a,b)=>b?gcd(b,a%b):a,frac=(a,b)=>'<span class="f"><span>'+a+'</span><b>'+b+'</b></span>'
+let used=new Set()
+order.forEach((id,k)=>{
+ let f=fields[id],[m,n]=values[f.tone],opts=[]
+ for(let b=2;b<=16;b++)for(let d=2;d<=16;d++){
+ let h=b*d/gcd(b,d)
+ if(h>36||h%n||(k<10?b!=d:k<20?b==d||h!=Math.max(b,d):(h<12||b==d)))continue
+ for(let a=1;a<b;a++){let c=(m*h/n-a*h/b)*(k%2?-1:1)*d/h
+ if(c>0&&c<d&&Number.isInteger(c)&&!used.has([a,b,c,d,k%2].join()))opts.push([a,b,c,d,h])}}
+ opts.sort((u,v)=>u[4]-v[4]);let [a,b,c,d,h]=opts[Math.min(opts.length-1,k%4)]
+ used.add([a,b,c,d,k%2].join());Object.assign(f,{a,b,c,d,h,k})
+})
+let done=Array(30).fill(false),ops=[],id=order[0],mode='bucket',color=0,active=null,key='alfred30-v3',local=true
+function apply(op){
+ let [i,c,r,...pts]=op
+ if(!r){for(let j=0;j<N;j++)if(map[j]==i)paint[j]=c;return}
+ for(let k=0;k<pts.length;k+=2)dot(pts[k],pts[k+1],i,c,r)
+}
+function dot(x,y,i,c,r){for(let b=Math.max(0,y-r);b<=Math.min(H-1,y+r);b++)for(let a=Math.max(0,x-r);a<=Math.min(W-1,x+r);a++)if((a-x)**2+(b-y)**2<=r*r&&map[b*W+a]==i)paint[b*W+a]=c}
+try{let s=JSON.parse(localStorage.getItem(key));if(s){({done,ops,id}=s);ops.forEach(apply)}}catch{local=false}
+function persist(){try{localStorage.setItem(key,JSON.stringify({done,ops,id}))}catch{local=false}$('status').textContent=local?'Lokal gespeichert':'Nur diese Sitzung'}
+function oval(x,y,w,h,c){ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,7);ctx.fillStyle=c;ctx.fill()}
+function line(d,c=ink,w=4){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke(new Path2D(d))}
+let mark=-1;function draw(){
+ for(let j=0;j<N;j++){let v=colors[border[j]?7:paint[j]],i=j*4;pix[i]=v[0];pix[i+1]=v[1];pix[i+2]=v[2];pix[i+3]=255}
+ ctx.putImageData(pic,0,0)
+ for(let s of [-1,1]){
+ let x=400+68*s;oval(x,212,24,29,ink);oval(x,212,19,24,'#1c1a21');oval(x-6,201,7,8,'white');oval(x+7,221,3,3,'white')
+ ctx.save();ctx.translate(400,0);ctx.scale(s,1)
+ line('M49 162Q70 148 88 159 M0 259V271Q20 289 43 269 M142 582l5 13 M121 578l3 13 M65 445l8 13 M51 449l7 12')
+ oval(106,270,16,8,'#ef806f99')
+ for(let j=0;j<3;j++)oval(51+j*7,258+j%2*6,2,2,ink)
+ ctx.restore()}
+ ctx.fillStyle=ink;ctx.fill(new Path2D('M375 244C374 233 426 233 425 244Q400 279 375 244'));oval(391,243,7,3,'#ffffffaa')
+ line('M355 405l12 10 10 -11 M424 554l9 10 10 -12 M90 314l6 9 6 -9 M86 450l6 9 6 -9 M701 391l7 9 7 -9 M160 490l-9 -18 M160 490l11 -27 M160 490l20 -8 M602 669l-10 -18 M602 669l10 -26 M602 669l19 -10 M37 674h34 M508 688h35 M232 527h-23 M744 551h24 M329 350q15 9 30 9 M449 357l14 -4',ink,3)
+ for(let [x,y] of [[94,224],[710,320]])oval(x,y,13,13,'#ffcb51')
+ fields.forEach(({x,y,k},i)=>{if(done[i])return
+ if(i==id){oval(x,y,24,24,'#ffbb29');oval(x,y,19,19,'#124f4a')}else{oval(x,y,17,17,'#372b3166');oval(x,y,15,15,'#fff')}
+ ctx.fillStyle=i==id?'white':ink;ctx.font='bold 19px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(k+1,x,y+1)})
+ if(mark===id&&!done[id]){
+ let j=map.findIndex((v,i)=>v===id&&!border[i]&&!paint[i])
+ if(j>=0){ctx.beginPath();ctx.arc(j%W,Math.floor(j/W),11,0,Math.PI*2);ctx.strokeStyle='white';ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle='#df067b';ctx.lineWidth=4;ctx.stroke()}
+ }
+}
+function report(){let total=0,right=0,bad=0;for(let j=0;j<N;j++)if(map[j]==id&&!border[j]){total++;if(paint[j]==fields[id].tone+1)right++;else if(paint[j])bad++}return {total,right,bad}}
+function show(message){if(mark!==id||mode==="bucket"||done[id])mark=-1;
+ let {a,b,c,d,k}=fields[id],count=done.filter(Boolean).length
+ $('score').textContent=count+' / 30 richtig';$('bar').value=count
+ document.body.classList.toggle('end',count==30);if(count===30)window.scrollTo(0,0)
+ $('num').textContent='Feld '+(k+1)+' von 30'
+ $('sum').innerHTML=frac(a,b)+(k%2?' − ':' + ')+frac(c,d)+' = ?'
+ $('msg').innerHTML=message||'Rechne und kürze. Tippe auf die passende Farbe, um das markierte Feld zu füllen.'
+ for(let m of ['pen','erase','bucket'])$(m).classList.toggle('on',mode==m)
+ Array.from($('colors').children).forEach((el,i)=>el.classList.toggle('on',i+1==color))
+ $('undo').disabled=!ops.some(op=>op[0]==id);draw();persist()
+}
+function choose(i,msg){if(done[i])return;id=i;color=0;mode='bucket';show(msg)}
+function step(dir,msg){let k=fields[id].k;for(let t=1;t<=30;t++){let i=order[(k+dir*t+30)%30];if(!done[i])return choose(i,msg)}show()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+function fill(c){let op=[id,c,0];ops.push(op);apply(op);show(c?'Feld gefärbt. Tippe auf „Prüfen“ oder ändere die Farbe.':'Das Feld ist wieder leer.')}
+values.forEach(([a,b],i)=>{let el=document.createElement('button');el.innerHTML='<i style="background:'+palette[i]+'"></i>'+frac(a,b);el.title=names[i];el.setAttribute('aria-label',names[i]+' '+a+' durch '+b);el.onclick=()=>{color=i+1;if(mode=='bucket')fill(color);else{mode='pen';show('Male im markierten Feld. Die Kontur hält die Farbe im Feld.')}};$('colors').appendChild(el)})
+for(let m of ['pen','erase','bucket'])$(m).onclick=()=>{mode=m;show(m=='bucket'?'Tippe auf die passende Farbe.':m=='erase'?'Radiere im markierten Feld.':color?'Male im markierten Feld.':'Wähle zuerst deine Farbe.')}
+$('clear').onclick=()=>{color=0;fill(0)}
+$('undo').onclick=()=>{for(let j=ops.length-1;j>=0;j--)if(ops[j][0]==id){ops.splice(j,1);break}paint.fill(0);ops.forEach(apply);color=0;show('Letzte Änderung im Feld zurückgenommen.')}
+function pos(e){let r=cv.getBoundingClientRect();return [Math.floor((e.clientX-r.left)*W/r.width),Math.floor((e.clientY-r.top)*H/r.height)]}
+cv.onpointerdown=e=>{
+ if(active||!e.isPrimary)return
+ let [x,y]=pos(e),i=fields.findIndex((f,j)=>!done[j]&&Math.hypot(f.x-x,f.y-y)<20)
+ if(i>=0&&i!=id)return choose(i)
+ if(mode=='bucket'){let j=map[y*W+x];if(!done[j]&&j!=id)choose(j);else $('msg').textContent=done[j]?'Schon richtig! Wähle eine offene Nummer.':'Wähle die Farbe in der Palette.';return}
+ if(!color&&mode=='pen')return show('Wähle zuerst eine Farbe.')
+ cv.setPointerCapture(e.pointerId);active=[id,mode=='erase'?0:color,+$('size').value];move(e)}
+let pending=false
+function move(e){if(!active||!e.isPrimary)return;let [x,y]=pos(e),[i,c,r]=active,l=active.length,u=l>3?active[l-2]:x,v=l>3?active[l-1]:y,n=Math.max(1,Math.ceil(Math.hypot(x-u,y-v)/(r*.35)))
+ for(let j=1;j<=n;j++){let a=Math.round(u+(x-u)*j/n),b=Math.round(v+(y-v)*j/n);dot(a,b,i,c,r);active.push(a,b)}
+ if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}}
+cv.onpointermove=move
+cv.onlostpointercapture=()=>{if(active){ops.push(active);active=null;let {total,right,bad}=report();show(Math.floor((right+bad)*100/total)+' % bemalt. Ziel sind 100 %.')}}
+$('hint').onclick=()=>{let {a,b,c,d,h,k}=fields[id];show(b==d?'Der Nenner bleibt '+b+'. Rechne oben '+a+(k%2?' − ':' + ')+c+'. Kürze, wenn möglich.':'Der Hauptnenner ist '+h+'. '+[ [b,h/b],[d,h/d] ].map(([n,f],i)=>f==1?'Der '+(i+1)+'. Bruch bleibt gleich.':'Erweitere den '+(i+1)+'. Bruch mit '+f+'.').join(' '))}
+$('check').onclick=()=>{let {total,right,bad}=report()
+ if(!right&&!bad)return show('Das Feld ist noch leer. Wähle eine Farbe.')
+ if(bad)return show(right?'Im Feld sind verschiedene Farben. Übermale die falschen Stellen.':'Die Farbe passt noch nicht. Prüfe das Rechenzeichen und kürze dein Ergebnis. „Tipp“ hilft dir weiter.')
+ if(right<total){show('Die Farbe stimmt! Erst '+Math.floor(right*100/total)+' % sind bemalt. Male bis 100 % weiter. Der pinke Kreis zeigt eine Lücke.');mark=id;draw();return}
+ let {k,tone:c}=fields[id];done[id]=true;ops=ops.filter(o=>o[0]!=id);ops.push([id,c+1,0]);apply(ops.at(-1));step(1,'<b>Feld '+(k+1)+' stimmt! ✓</b> Das Ergebnis ist '+frac(...values[c])+'. Weiter mit der neuen Rechnung.')}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='Alfred.jpg';a.href=cv.toDataURL('image/jpeg',.96);a.click()}
+$('reset').onclick=()=>{if(confirm('Alle Farben und Ergebnisse löschen?')){ops=[];done.fill(false);paint.fill(0);choose(order[0])}}
+show()
+</script></html>
